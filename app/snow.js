@@ -14,6 +14,7 @@ class Snowflake {
         this.size = Math.random() * 2 + 1;
         this.speed = Math.random() * 0.5 + 0.3;
         this.opacity = Math.random() * 0.5 + 0.3;
+        this.color = `rgba(255, 255, 255, ${this.opacity})`;
         this.wind = Math.random() * 0.3 - 0.15;
     }
 
@@ -35,7 +36,7 @@ class Snowflake {
     draw(ctx) {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.fillStyle = this.color;
         ctx.fill();
     }
 }
@@ -120,16 +121,33 @@ class SnowAnimation {
 
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        this.snowflakes.forEach(flake => {
-            flake.update();
-            flake.draw(this.ctx);
-        });
+        for (let i = 0; i < this.snowflakes.length; i++) {
+            this.snowflakes[i].update();
+            this.snowflakes[i].draw(this.ctx);
+        }
 
         this.animationId = requestAnimationFrame(() => this.animate());
     }
 }
 
 let snowInstance = null;
+let snowShouldRun = false;
+let snowDisabled = false;
+let snowChangedDuringLoad = false;
+let snowSettingsReady = false;
+const debugSnow = new URLSearchParams(window.location.search).get('debugSnow') === '1';
+
+function syncSnowVisibility() {
+    const month = new Date().getMonth();
+    snowShouldRun = (debugSnow || month === 11 || month === 0 || month === 1) && !snowDisabled;
+    if (snowSettingsReady && snowShouldRun && !document.hidden) {
+        snowInstance.start();
+    } else {
+        snowInstance.stop();
+    }
+}
+
+document.addEventListener('visibilitychange', syncSnowVisibility);
 
 function initAdventSnow() {
     if (!snowInstance) {
@@ -140,30 +158,17 @@ function initAdventSnow() {
     // Note: chrome.storage is async, so we wrap the start logic
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.sync) {
         chrome.storage.sync.get({ snowDisabled: false, allAnimationsDisabled: false }, function (items) {
+            if (chrome.runtime && chrome.runtime.lastError) return;
             const isSnowDisabled = items.snowDisabled;
-            const isAllDisabled = items.allAnimationsDisabled;
-
-            if (isAllDisabled) {
-                return;
-            }
-
-            const isDisabled = isSnowDisabled;
-
-            const now = new Date();
-            const month = now.getMonth(); // 0 = Jan, 11 = Dec
-
-            if ((month === 11 || month === 0 || month === 1) && !isDisabled) {
-                snowInstance.start();
-            }
+            if (!snowChangedDuringLoad) snowDisabled = isSnowDisabled;
+            snowSettingsReady = true;
+            syncSnowVisibility();
         });
     } else {
         // Fallback for non-extension environment (local testing)
         // or if permissions are missing
-        const now = new Date();
-        const month = now.getMonth();
-        if (month === 11 || month === 0 || month === 1) {
-            snowInstance.start();
-        }
+        snowSettingsReady = true;
+        syncSnowVisibility();
     }
 
     return snowInstance;
@@ -171,3 +176,13 @@ function initAdventSnow() {
 
 // Auto-start on load
 initAdventSnow();
+
+if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener(function (changes, area) {
+        if (area !== 'sync' || !changes.snowDisabled) return;
+        snowChangedDuringLoad = true;
+        snowDisabled = Boolean(changes.snowDisabled.newValue);
+        snowSettingsReady = true;
+        syncSnowVisibility();
+    });
+}

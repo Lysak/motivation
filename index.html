@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>New Tab</title>
+    <title data-i18n="newTabTitle">New Tab</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width">
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
@@ -24,19 +24,20 @@
 </div>
 <div id="dob-template" class="hide">
     <form class="form" method="post">
-        <h1 id="dob" class="age-label">When were you born?</h1>
+        <h1 id="dob" class="age-label" data-i18n="birthQuestion">When were you born?</h1>
         <footer>
-            <label for="date"><input type="date" name="date" id="date"></label>
-            <button type="submit">Motivate</button>
+            <label for="date"><input type="date" name="date" id="date" aria-label="Date of birth" data-i18n-aria="birthDate"></label>
+            <button type="submit" data-i18n="showAge">Show my age</button>
         </footer>
     </form>
 </div>
 
 <div id="age-template" class="hide">
-    <h1 class="age-label hide">AGE</h1>
+    <h1 class="age-label hide" data-i18n="age">Age</h1>
     <h2 class="count"><span id="year"></span><sup>.<span id="milliseconds"></span></sup></h2>
 </div>
 
+<script src="app/i18n.js"></script>
 <script src="app/app.js"></script>
 <script src="app/snow.js"></script>
 </body>

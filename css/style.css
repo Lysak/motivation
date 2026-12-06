@@ -5,10 +5,8 @@
     font-family: 'Ubuntu';
     font-style: normal;
     font-weight: 300;
-    src: url('../fonts/ubuntu-v20-cyrillic_latin-300.woff2') format('woff2'),
-        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-        url('../fonts/ubuntu-v20-cyrillic_latin-300.ttf') format('truetype');
-    /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+    src: url('../fonts/ubuntu-v21-cyrillic_latin-300.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 /* ubuntu-regular - cyrillic_latin */
@@ -18,10 +16,8 @@
     font-family: 'Ubuntu';
     font-style: normal;
     font-weight: 400;
-    src: url('../fonts/ubuntu-v20-cyrillic_latin-regular.woff2') format('woff2'),
-        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-        url('../fonts/ubuntu-v20-cyrillic_latin-regular.ttf') format('truetype');
-    /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+    src: url('../fonts/ubuntu-v21-cyrillic_latin-regular.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 /* ubuntu-500 - cyrillic_latin */
@@ -31,10 +27,8 @@
     font-family: 'Ubuntu';
     font-style: normal;
     font-weight: 500;
-    src: url('../fonts/ubuntu-v20-cyrillic_latin-500.woff2') format('woff2'),
-        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-        url('../fonts/ubuntu-v20-cyrillic_latin-500.ttf') format('truetype');
-    /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+    src: url('../fonts/ubuntu-v21-cyrillic_latin-500.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 /* ubuntu-700 - cyrillic_latin */
@@ -44,10 +38,8 @@
     font-family: 'Ubuntu';
     font-style: normal;
     font-weight: 700;
-    src: url('../fonts/ubuntu-v20-cyrillic_latin-700.woff2') format('woff2'),
-        /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-        url('../fonts/ubuntu-v20-cyrillic_latin-700.ttf') format('truetype');
-    /* Chrome 4+, Firefox 3.5+, IE 9+, Safari 3.1+, iOS 4.2+, Android Browser 2.2+ */
+    src: url('../fonts/ubuntu-v21-cyrillic_latin-700.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
 *,
@@ -74,7 +66,7 @@ body {
     -webkit-flex-direction: column;
     -webkit-font-smoothing: antialiased;
     -webkit-justify-content: center;
-    font-family: Ubuntu, Arial, sans-serif;
+    font-family: Ubuntu, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 75%;
 }
 
@@ -97,8 +89,12 @@ input {
 }
 
 .logo {
-    width: 0;
-    height: 0;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .age-label {
@@ -182,7 +178,7 @@ footer {
     margin-top: -200px;
     transform-origin: 5.5% 49%;
     border-radius: 48%;
-    will-change: transform, opacity;
+    will-change: transform;
     animation: drift 3000ms infinite linear;
 }
 
@@ -218,71 +214,6 @@ footer {
     }
 }
 
-
-/*!* Boucing Arrow Animation *!*/
-
-@keyframes arrowbounce {
-    from {
-        -webkit-transform: translateY(0);
-        -moz-transform: translateY(0);
-        transform: translateY(0);
-    }
-
-    to {
-        -webkit-transform: translateY(-20px);
-        -moz-transform: translateY(-20px);
-        transform: translateY(-20px);
-    }
-}
-
-@-moz-keyframes arrowbounce {
-
-    /* Firefox */
-    from {
-        -webkit-transform: translateY(0);
-        -moz-transform: translateY(0);
-        transform: translateY(0);
-    }
-
-    to {
-        -webkit-transform: translateY(-20px);
-        -moz-transform: translateY(-20px);
-        transform: translateY(-20px);
-    }
-}
-
-@-webkit-keyframes arrowbounce {
-
-    /* Safari and Chrome */
-    from {
-        -webkit-transform: translateY(0);
-        -moz-transform: translateY(0);
-        transform: translateY(0);
-    }
-
-    to {
-        -webkit-transform: translateY(-20px);
-        -moz-transform: translateY(-20px);
-        transform: translateY(-20px);
-    }
-}
-
-@-o-keyframes arrowbounce {
-
-    /* Opera */
-    from {
-        -webkit-transform: translateY(0);
-        -moz-transform: translateY(0);
-        transform: translateY(0);
-    }
-
-    to {
-        -webkit-transform: translateY(-20px);
-        -moz-transform: translateY(-20px);
-        transform: translateY(-20px);
-    }
-}
-
 .sign,
 #dob-template,
 #age-template {
@@ -305,4 +236,8 @@ footer {
 .no-animations * {
     animation: none !important;
     transition: none !important;
+}
+
+body.page-hidden .coin {
+    animation-play-state: paused;
 }

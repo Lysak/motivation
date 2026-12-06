@@ -1,0 +1,18 @@
+{
+  "extensionName": { "message": "Motivation" },
+  "languageCode": { "message": "en" },
+  "extensionDescription": { "message": "See your age update in real time every time you open a new tab." },
+  "newTabTitle": { "message": "New Tab" },
+  "birthQuestion": { "message": "When were you born?" },
+  "birthDate": { "message": "Date of birth" },
+  "showAge": { "message": "Show my age" },
+  "age": { "message": "Age" },
+  "optionsTitle": { "message": "Motivation settings" },
+  "settingsHeading": { "message": "Settings" },
+  "settingsDescription": { "message": "Customize your new tab." },
+  "disableSnow": { "message": "Turn off snow" },
+  "disableBackground": { "message": "Turn off background animations" },
+  "limitUpdateRate": { "message": "Update age less often" },
+  "settingsSaved": { "message": "Settings saved." },
+  "invalidDate": { "message": "Enter a valid date that isn't in the future." }
+}

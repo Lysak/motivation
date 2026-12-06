@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>Motivation Extension Options</title>
+  <title data-i18n="optionsTitle">Motivation settings</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -20,20 +20,75 @@
     input[type="checkbox"] {
       margin-right: 8px;
     }
+
+    body {
+      box-sizing: border-box;
+      width: 320px;
+      max-width: 100%;
+      margin: 0;
+      padding: 22px;
+      background: #323639;
+      color: #f5f8fa;
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: #becbd1;
+      line-height: 1.4;
+    }
+
+    label {
+      gap: 12px;
+      min-height: 46px;
+      padding: 0 12px;
+      border-top: 1px solid #53616a;
+      line-height: 1.35;
+    }
+
+    label:hover {
+      background: #3c4951;
+    }
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      margin: 0;
+      accent-color: #00bbef;
+    }
+
+    input[type="checkbox"]:focus-visible {
+      outline: 2px solid #79dcfa;
+      outline-offset: 3px;
+    }
   </style>
 </head>
 
 <body>
-  <div id="snowOptionContainer">
+  <h1 data-i18n="settingsHeading">Settings</h1>
+  <p data-i18n="settingsDescription">Customize your new tab.</p>
+  <div id="snowOptionContainer" style="display: none;">
     <label>
       <input type="checkbox" id="disableSnow">
-      Disable Snow Animation
+      <span data-i18n="disableSnow">Turn off snow</span>
     </label>
   </div>
   <label>
     <input type="checkbox" id="disableAllAnimations">
-    Disable All Animations
+    <span data-i18n="disableBackground">Turn off background animations</span>
   </label>
+  <label>
+    <input type="checkbox" id="limitUpdateRate">
+    <span data-i18n="limitUpdateRate">Update age less often</span>
+  </label>
+  <script src="app/i18n.js"></script>
   <script src="options.js"></script>
 </body>
 

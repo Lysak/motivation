@@ -1,0 +1,18 @@
+{
+  "extensionName": { "message": "Motivation" },
+  "languageCode": { "message": "uk" },
+  "extensionDescription": { "message": "Стежте за своїм віком у реальному часі щоразу, коли відкриваєте нову вкладку." },
+  "newTabTitle": { "message": "Нова вкладка" },
+  "birthQuestion": { "message": "Коли ви народилися?" },
+  "birthDate": { "message": "Дата народження" },
+  "showAge": { "message": "Показати мій вік" },
+  "age": { "message": "Вік" },
+  "optionsTitle": { "message": "Налаштування Motivation" },
+  "settingsHeading": { "message": "Налаштування" },
+  "settingsDescription": { "message": "Налаштуйте нову вкладку." },
+  "disableSnow": { "message": "Вимкнути сніг" },
+  "disableBackground": { "message": "Вимкнути фонову анімацію" },
+  "limitUpdateRate": { "message": "Оновлювати вік рідше" },
+  "settingsSaved": { "message": "Налаштування збережено." },
+  "invalidDate": { "message": "Введіть правильну дату, яка не є майбутньою." }
+}
