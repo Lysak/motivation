@@ -90,3 +90,9 @@ document.addEventListener('DOMContentLoaded', restore_options);
 document.getElementById('disableSnow').addEventListener('change', save_options);
 document.getElementById('disableAllAnimations').addEventListener('change', save_options);
 document.getElementById('limitUpdateRate').addEventListener('change', save_options);
+document.addEventListener('change', function (event) {
+    if (event.target.id === 'resetBirthday' && event.target.checked) {
+        localStorage.removeItem('birthdayDate');
+        event.target.checked = false;
+    }
+});

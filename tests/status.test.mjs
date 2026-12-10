@@ -2,6 +2,24 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { expect, it, vi } from 'vitest';
 
+it('clears only the birth date when the reset checkbox is selected', () => {
+    const handlers = {};
+    const elements = Object.fromEntries(['disableSnow', 'disableAllAnimations', 'limitUpdateRate'].map(id => [id, { addEventListener() {} }]));
+    const document = {
+        getElementById: id => elements[id],
+        addEventListener: (type, fn) => { handlers[type] = fn; },
+    };
+    const values = { birthdayDate: '123', other: 'keep' };
+    const localStorage = { removeItem: key => { delete values[key]; } };
+    const chrome = { storage: {} };
+    runInNewContext(readFileSync('options.js', 'utf8'), { document, chrome, localStorage });
+    const target = { id: 'resetBirthday', checked: true };
+    expect(handlers.change).toBeTypeOf('function');
+    handlers.change({ target });
+    expect(values).toEqual({ other: 'keep' });
+    expect(target.checked).toBe(false);
+});
+
 it('shows one current status after rapid changes and restarts its timeout', () => {
     vi.useFakeTimers();
     try {

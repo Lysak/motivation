@@ -14,5 +14,6 @@
   "disableBackground": { "message": "Turn off background animations" },
   "limitUpdateRate": { "message": "Update age less often" },
   "settingsSaved": { "message": "Settings saved." },
-  "invalidDate": { "message": "Enter a valid date that isn't in the future." }
+  "invalidDate": { "message": "Enter a valid date that isn't in the future." },
+  "resetBirthday": { "message": "Reset date of birth, then refresh the new tab" }
 }

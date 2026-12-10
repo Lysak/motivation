@@ -8,6 +8,8 @@ Documentation is not included in the extension package.
 
 ### Added
 
+- Added an option to reset the date of birth and enter it again.
+- Updated the working manifest version to `0.7.2026.1210`.
 - Added English and Ukrainian extension messages, with English as the default
   for unsupported browser languages.
 - Added Vitest coverage for page visibility, snow, settings, and localization.

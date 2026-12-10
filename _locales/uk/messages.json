@@ -14,5 +14,6 @@
   "disableBackground": { "message": "Вимкнути фонову анімацію" },
   "limitUpdateRate": { "message": "Оновлювати вік рідше" },
   "settingsSaved": { "message": "Налаштування збережено." },
-  "invalidDate": { "message": "Введіть правильну дату, яка не є майбутньою." }
+  "invalidDate": { "message": "Введіть правильну дату, яка не є майбутньою." },
+  "resetBirthday": { "message": "Скинути дату народження та оновити нову вкладку" }
 }
